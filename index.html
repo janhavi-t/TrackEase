@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackEase | Customer Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+    <header class="topbar">
+        <div class="logo">Track<span>Ease</span></div>
+
+        <nav>
+    <a href="#app">Home</a>
+    <a href="#orders">My Orders</a>
+    <a href="#tracking">Track Order</a>
+    <a href="#help">Help Centre</a>
+</nav>
+
+        <div class="profile">JT</div>
+    </header>
+
+    <main>
+    <section class="welcome">
+        <div>
+            <h1>Welcome back, Janhavi!</h1>
+            <p>Here's what's happening with your orders today.</p>
+        </div>
+        <button class="support-btn">Contact Support</button>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Total Orders</h3>
+            <h2>12</h2>
+            <p>Orders placed</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Transit</h3>
+            <h2>02</h2>
+            <p>On the way</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Delivered</h3>
+            <h2>09</h2>
+            <p>Successfully delivered</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Open Requests</h3>
+            <h2>01</h2>
+            <p>Awaiting resolution</p>
+        </div>
+    </section>
+
+    <section class="orders-section" id="orders">
+    <div class="section-heading">
+        <div>
+            <h2>Recent Orders</h2>
+            <p>Keep track of your latest purchases.</p>
+        </div>
+        <a href="#">View All</a>
+    </div>
+
+    <div class="order-table">
+        <div class="order-row order-header">
+            <span>Order ID</span>
+            <span>Product</span>
+            <span>Date</span>
+            <span>Status</span>
+        </div>
+
+        <div class="order-row">
+            <span>#TE10245</span>
+            <span>Wireless Headphones</span>
+            <span>05 Dec 2026</span>
+            <span class="status delivered">Delivered</span>
+        </div>
+
+        <div class="order-row">
+            <span>#TE10244</span>
+            <span>Smart Watch</span>
+            <span>03 Dec 2026</span>
+            <span class="status transit">In Transit</span>
+        </div>
+
+        <div class="order-row">
+            <span>#TE10243</span>
+            <span>Laptop Stand</span>
+            <span>01 Dec 2026</span>
+            <span class="status delivered">Delivered</span>
+        </div>
+    </div>
+</section>
+
+<section class="tracking-section" id="tracking">
+    <div>
+        <h2>Track Your Order</h2>
+        <p>Enter your order ID to check its latest delivery status.</p>
+    </div>
+
+    <div class="tracking-form">
+        <input
+            type="text"
+            id="orderSearch"
+            placeholder="Enter Order ID (e.g. TE10245)"
+        >
+        <button onclick="trackOrder()">Track Order</button>
+    </div>
+
+    <div id="trackingResult"></div>
+</section>
+
+<section class="returns-section">
+    <div>
+        <h2>Returns & Refunds</h2>
+        <p>Need to return a product? Submit a return request here.</p>
+    </div>
+
+   <div class="return-form">
+
+    <label for="returnOrderId">Order ID</label>
+    <input
+        type="text"
+        id="returnOrderId"
+        placeholder="Enter Order ID"
+    >
+
+    <label for="returnReason">Reason for Return</label>
+    <select id="returnReason">
+        <option value="">Select Return Reason</option>
+        <option value="Damaged Product">Damaged Product</option>
+        <option value="Wrong Item">Wrong Item Received</option>
+        <option value="Product Not Working">Product Not Working</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <button onclick="submitReturn()">Submit Request</button>
+
+</div> 
+
+    <div id="returnResult"></div>
+</section>
+<div class="return-history">
+    <h3>My Return Requests</h3>
+    <div id="returnHistory">
+        No return requests yet.
+    </div>
+</div>
+
+<section class="support-section">
+    <h2>Customer Support</h2>
+    <p>Have a question? Our virtual assistant is here to help.</p>
+
+    <button onclick="clearChat()" class="clear-chat-btn">Clear Chat</button>
+
+    <div class="chat-box" id="chatBox">
+        <div class="bot-message">
+            Hello! Welcome to TrackEase. How can I help you today?
+        </div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="chatMessage" placeholder="Type your message..." onkeydown="if(event.key === 'Enter') sendMessage()">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</section>
+<section class="help-section" id="help">
+    <h2>Help Centre</h2>
+    <p>Find quick answers to common questions.</p>
+
+    <input
+        type="text"
+        id="faqSearch"
+        placeholder="Search for help..."
+        onkeyup="searchFAQ()"
+    >
+
+    <div id="faqList">
+        <div class="faq-item">
+            <h3>How can I track my order?</h3>
+            <p>Enter your Order ID in the Track Your Order section.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How can I request a refund?</h3>
+            <p>Visit Returns & Refunds and submit your request.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How can I contact customer support?</h3>
+            <p>Use the Customer Support chat to get assistance.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What if my order is delayed?</h3>
+            <p>Check your order status or contact customer support.</p>
+        </div>
+    </div>
+</section>
+<section class="feedback-section">
+    <h2>Share Your Feedback</h2>
+    <p>Help us improve your TrackEase experience.</p>
+
+    <select id="feedbackRating">
+        <option value="">Rate your experience</option>
+        <option value="Excellent">Excellent</option>
+        <option value="Good">Good</option>
+        <option value="Average">Average</option>
+        <option value="Poor">Poor</option>
+    </select>
+
+    <textarea
+        id="feedbackMessage"
+        placeholder="Tell us about your experience..."
+        rows="4"
+    ></textarea>
+
+    <button onclick="submitFeedback()">Submit Feedback</button>
+
+    <div id="feedbackResult"></div>
+</section>
+<section class="notifications-section">
+    <div class="section-heading">
+        <div>
+            <h2>Notifications</h2>
+            <p>Stay updated on your orders and requests.</p>
+        </div>
+   </div>
+
+<div id="dynamicNotifications"></div>
+
+<div class="notification-item">
+        <span class="notification-dot"></span>
+        <div>
+            <h3>Order Delivered</h3>
+            <p>Your order #TE10245 has been delivered successfully.</p>
+        </div>
+    </div>
+
+    <div class="notification-item">
+        <span class="notification-dot"></span>
+        <div>
+            <h3>Order Shipped</h3>
+            <p>Your order #TE10244 is on its way.</p>
+        </div>
+    </div>
+
+    <div class="notification-item">
+        <span class="notification-dot"></span>
+        <div>
+            <h3>Welcome to TrackEase</h3>
+            <p>Explore your customer dashboard and support features.</p>
+        </div>
+    </div>
+</section>
+</main>
+
+<button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    ↑ Back to Top
+</button>
+<footer class="footer">
+    <div class="footer-logo">Track<span>Ease</span></div>
+    <p>Making customer experiences simpler, one order at a time.</p>
+    <p class="copyright">
+        © 2026 TrackEase. All rights reserved.
+    </p>
+</footer>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
